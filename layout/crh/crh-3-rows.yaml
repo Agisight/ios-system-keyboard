@@ -60,7 +60,7 @@ keyNames:
     send: Yolla
     join: Bağlan
     route: Yöneliş
-    next: İlerideki
+    next: İleri
     continue: Devam et
     done: Azır
   emergency: SOS
