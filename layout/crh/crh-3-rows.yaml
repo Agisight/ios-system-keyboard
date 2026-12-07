@@ -1,0 +1,71 @@
+displayNames:
+  en: Crimean Tatar (Latin)
+  ru: Крымскотатарский (латиница)
+  crh: Qırımtatarca (Latin)
+
+decimal: ','
+ABC: 'ÑĞÜ'
+abc: 'ñğü'
+
+# Crimean Tatar — primary modern script is Latin.
+# Mobile layout is 11/11/9; every Crimean Tatar letter is on the face.
+# w and x are not in the alphabet: w is long-press on q, x on z (see crh-longpress.yaml).
+# Casing follows Crimean Tatar: ı<->I (dotless) and i<->İ (dotted).
+
+iOS:
+  primary:
+    layers:
+      default: |
+        q e r t y u ı o p ğ ü
+        a s d f g h j k l ş i
+        \s{shift} z ñ c v b n m ö ç \s{backspace}
+      shift: |
+        Q E R T Y U I O P Ğ Ü
+        A S D F G H J K L Ş İ
+        \s{shift} Z Ñ C V B N M Ö Ç \s{backspace}
+      symbols-1: |
+        1 2 3 4 5 6 7 8 9 0
+        - / : ; ( ) $ & @ "
+        \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
+      symbols-2: |
+        [ ] { } # % ^ * + =
+        _ \ | ~ < > £ € ¥ •
+        \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
+  iPad-9in:
+    layers:
+      default: |
+        \s{spacer:0.3}   q e r t y u ı o p ğ ü \s{spacer:1.7}
+        \s{spacer:0.6}   a s d f g h j k l ş i \s{return:1.4}
+        \s{shift}        z ñ c v b n m ö ç     \s{shift:2.0}
+      shift: |
+        \s{spacer:0.3}   Q E R T Y U I O P Ğ Ü \s{spacer:1.7}
+        \s{spacer:0.6}   A S D F G H J K L Ş İ \s{return:1.4}
+        \s{shift}        Z Ñ C V B N M Ö Ç     \s{shift:2.0}
+      symbols-1: |
+        \s{spacer:0.3}   1 2 3 4 5 6 7 8 9 0 — \s{backspace:1.7}
+        \s{spacer:0.6}   @ # № $ ´ & * ( ) ‘ “ \s{return:1.4}
+        \s{shiftSymbols} % _ - + = / ; : , .   \s{shiftSymbols:2.0}
+      symbols-2: |
+        \s{spacer:0.3}   1 2 3 4 5 6 7 8 9 0 — \s{backspace:1.7}
+        \s{spacer:0.6}   € £ ¥ ± • ` ^ [ ] { } \s{return:1.4}
+        \s{shiftSymbols} § | ~ … ≠ \ < > ! ?   \s{shiftSymbols:2.0}
+
+# System key captions (native-speaker translations, Ana-Yurt / Qırım.Online).
+keyNames:
+  space: Ara
+  return: Qayt
+  return-alts:
+    search: Qıdır
+    go: Keç
+    send: Yolla
+    join: Bağlan
+    route: Yöneliş
+    next: İleri
+    continue: Devam et
+    done: Azır
+  emergency: SOS
+  cancel: Lâğu
+  undo: Lâğu etmek
+  redo: Tekrar etmek
+
+longpress: !include crh-longpress.yaml
