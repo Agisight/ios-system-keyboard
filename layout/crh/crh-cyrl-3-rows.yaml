@@ -1,0 +1,45 @@
+displayNames:
+  en: Crimean Tatar (Cyrillic)
+  ru: Крымскотатарский (кириллица)
+  crh: Къырымтатарджа (Кирил)
+
+decimal: ','
+ABC: 'КЪ'
+abc: 'къ'
+
+# Crimean Tatar Cyrillic = Russian letter set + four digraphs (гъ, къ, нъ, дж).
+# Here the digraphs are dedicated primary keys (one tap types both characters),
+# placed at the row ends. Rare Russian letters ё/щ/ъ move to long-press
+# (ё on е, щ on ш, ъ on ь); see crh-cyrl-longpress.yaml.
+
+iOS:
+  primary:
+    layers:
+      default: |
+        й ц у к е н г ш з х гъ къ
+        ф ы в а п р о л д ж э нъ
+        \s{shift} я ч с м и т ь б ю дж \s{backspace}
+      shift: |
+        Й Ц У К Е Н Г Ш З Х Гъ Къ
+        Ф Ы В А П Р О Л Д Ж Э Нъ
+        \s{shift} Я Ч С М И Т Ь Б Ю Дж \s{backspace}
+      symbols-1: |
+        1 2 3 4 5 6 7 8 9 0
+        - / : ; ( ) $ & @ "
+        \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
+      symbols-2: |
+        [ ] { } # % ^ * + =
+        _ \ | ~ < > £ € ¥ •
+        \s{shiftSymbols} \s{spacer:0.25} . , ? ! ' \s{spacer:0.25} \s{backspace}
+  iPad-9in:
+    layers:
+      default: |
+        \s{spacer:0.3}   й ц у к е н г ш з х гъ къ \s{spacer:1.7}
+        \s{spacer:0.6}   ф ы в а п р о л д ж э нъ  \s{return:1.4}
+        \s{shift}        я ч с м и т ь б ю дж      \s{shift:2.0}
+      shift: |
+        \s{spacer:0.3}   Й Ц У К Е Н Г Ш З Х Гъ Къ \s{spacer:1.7}
+        \s{spacer:0.6}   Ф Ы В А П Р О Л Д Ж Э Нъ  \s{return:1.4}
+        \s{shift}        Я Ч С М И Т Ь Б Ю Дж      \s{shift:2.0}
+
+longpress: !include crh-cyrl-longpress.yaml
