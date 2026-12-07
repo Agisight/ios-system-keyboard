@@ -47,5 +47,6 @@ long-press: `ё` on `е`, `щ` on `ш`, `ъ` on `ь`.
 - Character frequencies behind the long-press ordering (13.2M Cyrillic / 12.1M
   Latin letter tokens) are in the companion repo
   `rf-keyboard-corpora` under `data/crh/AnaYurt/`.
-- Native-speaker-verified translations of the system key captions (space,
-  return, search, go, send, done, next, route, …) can be added on request.
+- Native-speaker translations of the system key captions (space, return,
+  search, go, send, done, next, route, …) are included as a `keyNames:` block
+  in both `crh-3-rows.yaml` and `crh-cyrl-3-rows.yaml`.

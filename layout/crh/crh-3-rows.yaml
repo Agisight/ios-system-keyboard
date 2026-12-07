@@ -50,4 +50,22 @@ iOS:
         \s{spacer:0.6}   € £ ¥ ± • ` ^ [ ] { } \s{return:1.4}
         \s{shiftSymbols} § | ~ … ≠ \ < > ! ?   \s{shiftSymbols:2.0}
 
+# System key captions (native-speaker translations, Ana-Yurt / Qırım.Online).
+keyNames:
+  space: Ara
+  return: Qayt
+  return-alts:
+    search: Qıdır
+    go: Keç
+    send: Yolla
+    join: Bağlan
+    route: Yöneliş
+    next: İlerideki
+    continue: Devam et
+    done: Azır
+  emergency: SOS
+  cancel: Lâğu
+  undo: Lâğu etmek
+  redo: Tekrar etmek
+
 longpress: !include crh-longpress.yaml

@@ -42,4 +42,22 @@ iOS:
         \s{spacer:0.6}   Ф Ы В А П Р О Л Д Ж Э Нъ  \s{return:1.4}
         \s{shift}        Я Ч С М И Т Ь Б Ю Дж      \s{shift:2.0}
 
+# System key captions (native-speaker translations, Ana-Yurt / Qırım.Online).
+keyNames:
+  space: Ара
+  return: Къайт
+  return-alts:
+    search: Къыдыр
+    go: Кеч
+    send: Йолла
+    join: Багълан
+    route: Ёнелиш
+    next: Илеридеки
+    continue: Девам эт
+    done: Азыр
+  emergency: SOS
+  cancel: Лягъу
+  undo: Лягъу этмек
+  redo: Текрар этмек
+
 longpress: !include crh-cyrl-longpress.yaml
