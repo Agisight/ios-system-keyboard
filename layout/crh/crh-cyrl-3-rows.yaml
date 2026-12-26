@@ -3,6 +3,8 @@ displayNames:
   ru: Крымскотатарский (кириллица)
   crh: Къырымтатарджа (Кирил)
 
+label: Кириллица
+
 decimal: ','
 ABC: 'КЪ'
 abc: 'къ'
@@ -41,6 +43,14 @@ iOS:
         \s{spacer:0.3}   Й Ц У К Е Н Г Ш З Х Гъ Къ \s{spacer:1.7}
         \s{spacer:0.6}   Ф Ы В А П Р О Л Д Ж Э Нъ  \s{return:1.4}
         \s{shift}        Я Ч С М И Т Ь Б Ю Дж      \s{shift:2.0}
+      symbols-1: |
+        \s{spacer:0.3}   1 2 3 4 5 6 7 8 9 0 — \s{backspace:1.7}
+        \s{spacer:0.6}   @ # № $ ´ & * ( ) ‘ “ \s{return:1.4}
+        \s{shiftSymbols} % _ - + = / ; : , .   \s{shiftSymbols:2.0}
+      symbols-2: |
+        \s{spacer:0.3}   1 2 3 4 5 6 7 8 9 0 — \s{backspace:1.7}
+        \s{spacer:0.6}   € £ ¥ ± • ` ^ [ ] { } \s{return:1.4}
+        \s{shiftSymbols} § | ~ … ≠ \ < > ! ?   \s{shiftSymbols:2.0}
 
 # System key captions (native-speaker translations, Ana-Yurt / Qırım.Online).
 keyNames:

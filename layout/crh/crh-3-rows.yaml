@@ -1,7 +1,9 @@
 displayNames:
   en: Crimean Tatar (Latin)
   ru: Крымскотатарский (латиница)
-  crh: Qırımtatarca (Latin)
+  crh: Qırımtatarca
+
+label: Латиница
 
 decimal: ','
 ABC: 'ÑĞÜ'

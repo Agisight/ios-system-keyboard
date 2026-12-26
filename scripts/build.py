@@ -56,6 +56,7 @@ LANG_NAMES_RU = {
     "tyv": "Тувинский", "alt": "Алтайский", "bak": "Башкирский", "tat": "Татарский",
     "kjh": "Хакасский", "chv": "Чувашский",  "xal": "Калмыцкий", "bua": "Бурятский",
     "sah": "Саха",      "tle": "Телеутский", "gag": "Гагаузский", "kaz": "Казахский",
+    "crh": "Крымскотатарский",
     "abk": "Абхазский",
     "ava": "Аварский",  "dar": "Даргинский", "xdq": "Кайтагский", "che": "Чеченский", "lez": "Лезгинский", "oss": "Осетинский",
     "kom": "Коми",      "rus": "Русский",
@@ -68,6 +69,20 @@ ALLOWED_KEY_NAMES = {
     "space", "return", "return-alts", "shift", "backspace", "tab", "caps",
     "cancel", "emergency", "undo", "redo", "done", "next", "search", "go", "send", "join", "continue", "route"
 }
+
+def own_key_names(data):
+    """Allowed, non-empty keyNames declared by a single layout file."""
+    kn = data.get("keyNames") or data.get("keynames") or {}
+    if not isinstance(kn, dict): return {}
+    return {k: v for k, v in kn.items() if k in ALLOWED_KEY_NAMES and v}
+
+def merge_key_names(shared, own):
+    """Layout's own captions win; language-level ones fill the gaps."""
+    merged = dict(shared)
+    for k, v in own.items():
+        if isinstance(v, dict) and isinstance(merged.get(k), dict): merged[k] = {**merged[k], **v}
+        else: merged[k] = v
+    return merged
 
 def normalize_block_scalars(text):
     lines = text.splitlines(keepends=True)
@@ -167,9 +182,9 @@ def parse_longpress(lp_data):
     return res
 
 def make_label(data, code, stem, lid):
-    if lid == code: return "Стандартная"
     label = data.get("label")
     if label: return label
+    if lid == code: return "Стандартная"
     clean = stem.replace(f"{code}-", "").replace("-", " ")
     if "3 rows" in clean.lower() or "3-rows" in stem: return "3 ряда"
     if "4 rows" in clean.lower() or "4-rows" in stem: return "4 ряда"
@@ -311,7 +326,8 @@ def discover():
                     "sym2": parse_rows(ipad12_layers.get("symbols-2"), smart_spaces=is_smart)
                 }
 
-        merged_kn = langs_by_code[code]["keyNames"]
+        shared_kn = langs_by_code[code]["keyNames"]
+        merged_kn = merge_key_names(shared_kn, own_key_names(data))
         space = merged_kn.get("space") or "Space"
         ret = merged_kn.get("return") or "Return"
         abc = data.get("ABC") or "АБВ"
@@ -325,6 +341,8 @@ def discover():
             "rows": rows, "shift": shift,
             "space": space, "ret": ret, "_nrows": len(rows)
         }
+        # Emitted only when the layout differs from the language-level captions
+        if merged_kn != shared_kn: layout_entry["keyNames"] = merged_kn
         if sym1: layout_entry["sym1"] = sym1
         if sym2: layout_entry["sym2"] = sym2
         if ipad9: layout_entry["ipad9"] = ipad9
