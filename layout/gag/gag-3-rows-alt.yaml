@@ -96,12 +96,12 @@ keyNames:
     search: Aara
     go: Geç
     send: Yolla
-    join: Kat
+    join: Katıl
     route: Marşrut
     next: İleri
     continue: Devam et
     done: Bitti
   emergency: SOS
   cancel: Vazgeç
-  undo: Geri al
+  undo: Geeri al
   redo: Tekrarla
