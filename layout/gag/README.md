@@ -16,10 +16,15 @@ displayNames:
 
 ## Gagauz iOS
 
-* gag-3-rows.yaml (Mobile-optimized)
-* gag-3-rows-alt.yaml (Alternative layout)
+There are 2 variants: gag-3-rows (primary) and gag-3-rows-alt.
 
-If needed, the second row can be centralized if the dot symbol is removed from it.
+Versions sorting for iPhone:
+* gag-3-rows.yaml – default one. The second row is centered and has no comma key.
+* gag-3-rows-alt.yaml – additional one. It has a comma key at the end of the second row.
+
+Ê is a long-press on E. On macOS it has its own key. This is intentional and follows the Russian Ё, so it is familiar to people who type in both languages.
+
+For iPad, both files contain the same layouts.
 
 ## Gagauz macOS
 
@@ -40,17 +45,17 @@ keyNames:
   space: Boşluk
   return: Giriş
   return-alts:
-    search: Ara
+    search: Aara
     go: Geç
     send: Yolla
-    join: Kat.
+    join: Katıl
     route: Marşrut
     next: İleri
     continue: Devam et
     done: Bitti
   emergency: SOS
-  cancel: İptal
-  undo: Kullanma
+  cancel: Vazgeç
+  undo: Geeri al
   redo: Tekrarla
 ```
 
