@@ -12,11 +12,11 @@ iOS:
     layers:
       default: |
         q w e r t y u i o p ä ü
-        \s{spacer:0.5} a s d f g h j k l ş ı \s{spacer:0.5}
+        a s d f g h j k l ş ı ,
         \s{shift} z x c v b n m ö ç ţ \s{backspace}
       shift: |
         Q W E R T Y U İ O P Ä Ü
-        \s{spacer:0.5} A S D F G H J K L Ş I \s{spacer:0.5}
+        A S D F G H J K L Ş I ,
         \s{shift} Z X C V B N M Ö Ç Ţ \s{backspace}
       symbols-1: |
         1 2 3 4 5 6 7 8 9 0
