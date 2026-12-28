@@ -291,19 +291,19 @@ const DATA=/*BUILD_DATA*/[];
 const SYM123_DEFAULT=[['1','2','3','4','5','6','7','8','9','0'],['-','/',':',';','(',')','$','&','@','"'],['.',',','?','!','\'']];
 const SYMPUNCT_DEFAULT=[['[',']','{','}','#','%','^','*','+','='],['_','\\','|','~','<','>','€','£','¥','•'],['.',',','?','!','\'']];
 function getSym123(){
-  if ((deviceMode==='ipad9' || deviceMode==='ipadmini') && curL && curL.ipad9 && curL.ipad9.sym1) {
+  if ((deviceMode==='ipad9' || deviceMode==='ipadmini') && curL && curL.ipad9 && curL.ipad9.sym1 && curL.ipad9.sym1.length) {
     return curL.ipad9.sym1.slice(0,3);
   }
-  if (deviceMode==='ipad12' && curL && curL.ipad12 && curL.ipad12.sym1) {
+  if (deviceMode==='ipad12' && curL && curL.ipad12 && curL.ipad12.sym1 && curL.ipad12.sym1.length) {
     return curL.ipad12.sym1.slice(0,3);
   }
   return (curL&&curL.sym1) ? curL.sym1.slice(0,3) : SYM123_DEFAULT;
 }
 function getSymPunct(){
-  if ((deviceMode==='ipad9' || deviceMode==='ipadmini') && curL && curL.ipad9 && curL.ipad9.sym2) {
+  if ((deviceMode==='ipad9' || deviceMode==='ipadmini') && curL && curL.ipad9 && curL.ipad9.sym2 && curL.ipad9.sym2.length) {
     return curL.ipad9.sym2.slice(0,3);
   }
-  if (deviceMode==='ipad12' && curL && curL.ipad12 && curL.ipad12.sym2) {
+  if (deviceMode==='ipad12' && curL && curL.ipad12 && curL.ipad12.sym2 && curL.ipad12.sym2.length) {
     return curL.ipad12.sym2.slice(0,3);
   }
   return (curL&&curL.sym2) ? curL.sym2.slice(0,3) : SYMPUNCT_DEFAULT;
@@ -511,7 +511,20 @@ function showMacModal(langName,macosFiles){
   document.body.appendChild(ov);
 }
 
-function showCommandModal(langName,keyNames){
+// One section per distinct set of captions (e.g. Latin and Cyrillic layouts of one language)
+function commandSections(lang){
+  const shared=lang.keyNames||{};
+  if(!lang.layouts.some(l=>l.keyNames)) return Object.keys(shared).length?[{label:'',keyNames:shared}]:[];
+  const sections=[];
+  lang.layouts.forEach(l=>{
+    const keyNames=l.keyNames||shared;
+    const same=sections.find(s=>JSON.stringify(s.keyNames)===JSON.stringify(keyNames));
+    if(same) same.label+=', '+l.label; else sections.push({label:l.label,keyNames});
+  });
+  return sections;
+}
+
+function showCommandModal(langName,sections){
   const ov=document.createElement('div');ov.className='modal-overlay';
   ov.onclick=e=>{if(e.target===ov)ov.remove()};
   
@@ -524,7 +537,10 @@ function showCommandModal(langName,keyNames){
       rows.push(`<div class="cmd-row"><span>${k}</span><b>${v}</b></div>`);
     }
   };
-  Object.entries(keyNames).forEach(([k,v])=>add(k,v));
+  sections.forEach(s=>{
+    if(s.label) rows.push(`<div class="cmd-row cmd-section"><b>${s.label}</b></div>`);
+    Object.entries(s.keyNames).forEach(([k,v])=>add(k,v));
+  });
 
   ov.innerHTML=`<div class="modal">
     <div class="modal-hdr">
@@ -587,9 +603,10 @@ function showList(anim){
           <div class="lv-chevron">›</div>
         </div>`;
       });
-      if(lang.keyNames && Object.keys(lang.keyNames).length > 0){
+      const cmdSections=commandSections(lang);
+      if(cmdSections.length){
         html+=`<div class="lv-footer">
-          <button class="lv-footer-btn" onclick="event.stopPropagation();showCommandModal('${lang.name.replace(/'/g,"\\'")}',${JSON.stringify(lang.keyNames).replace(/"/g,'&quot;')})">
+          <button class="lv-footer-btn" onclick="event.stopPropagation();showCommandModal('${lang.name.replace(/'/g,"\\'")}',${JSON.stringify(cmdSections).replace(/"/g,'&quot;')})">
             Перевод команд ${TRANSLATE_ICON}
           </button>
         </div>`;
@@ -676,12 +693,15 @@ function showKbd(color){
 // ── Keyboard render ──────────────────────────────────────────────────────────
 function lpO(ch){const v=(LP[curL.id]||{})[ch];return v?v.trim().split(/\s+/).filter(Boolean):[]}
 
+// Caps Lock: multi-letter keys (digraphs) go all-caps, e.g. Гъ → ГЪ. Single Shift keeps title case.
+function capsText(t){return ST.isCaps&&ST.isShift&&/^[\p{L}\p{M}]{2,}$/u.test(t)?t.toUpperCase():t}
+
 function renderKbd(){
   const kbd=document.getElementById('kbd');if(!kbd)return;kbd.innerHTML='';
   const R=()=>{const d=document.createElement('div');d.className='kr';return d};
 
   const parseT=t=>{
-    if(!t.startsWith('\\s{')) return {type:'key',lbl:t,act:t};
+    if(!t.startsWith('\\s{')) return {type:'key',lbl:capsText(t),act:capsText(t),base:t};
     const m=t.match(/\\s\{([^}:]+)(?::([^}]+))?\}/);
     if(!m) return {type:'key',lbl:t,act:t};
     const type=m[1], val=m[2], w=parseFloat(val);
@@ -720,7 +740,7 @@ function renderKbd(){
     k.style.flex=w;
 
     if(item.type==='key'){
-      const opts=lpO(item.act);
+      const opts=lpO(item.base||item.act);
       if(opts.length){const h=document.createElement('span');h.className='lph';h.textContent=opts.length===1?opts[0]:'•';k.appendChild(h)}
       k.addEventListener('click',e=>{e.stopPropagation();if(!lpPop&&!lpWasShown&&!opts.length)doKey(item.act,k);lpWasShown=false});
       if(opts.length){

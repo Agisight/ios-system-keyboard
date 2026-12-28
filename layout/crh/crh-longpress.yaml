@@ -1,0 +1,36 @@
+# Crimean Tatar (Latin) long-press map.
+# w and x are not in the Crimean Tatar alphabet: reached via long-press on q and z.
+# â is the one extra letter (on a). i<->ı swap under long-press; shift gives İ/I.
+q: w
+Q: W
+z: x
+Z: X
+a: 'â á ä'
+A: 'Â Á Ä'
+e: 'é ë'
+E: 'É Ë'
+u: ü
+U: Ü
+o: ö
+O: Ö
+s: ş
+S: Ş
+g: ğ
+G: Ğ
+c: ç
+C: Ç
+n: ñ
+N: Ñ
+ı: i
+I: İ
+i: ı
+İ: I
+'0': '°'
+'.': '…'
+'-': '• – —'
+'/': '\'
+'&': §
+'?': ¿
+'!': ¡
+'‘': "' ’ ‘ `"
+'“': '" ” “ „ » «'

@@ -1,0 +1,18 @@
+# Crimean Tatar (Cyrillic) long-press map.
+# The digraphs гъ/къ/нъ/дж are dedicated primary keys, not long-press.
+# Rare Russian letters reached via long-press:
+е: ё
+Е: Ё
+ш: щ
+Ш: Щ
+ь: ъ
+Ь: Ъ
+'0': '°'
+'.': '…'
+'-': '• – —'
+'/': '\'
+'&': §
+'?': ¿
+'!': ¡
+'‘': "' ’ ‘ `"
+'“': '" ” “ „ » «'
